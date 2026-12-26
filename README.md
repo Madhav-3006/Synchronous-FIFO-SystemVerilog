@@ -57,4 +57,66 @@ The design was synthesized using Yosys for a Xilinx 7-Series FPGA target.
 |---|---:|
 | LUT primitives | 23 |
 | FDRE flip-flops | 21 |
-| RAM32M distributed RAM
+| RAM32M distributed RAM | 2 |
+| Estimated logic cells | 19 |
+
+*These are synthesis estimates, not post-place-and-route utilization or timing results.*
+
+Detailed reports are available in:
+- `synthesis_report.txt`
+- `artix7_synthesis_report.txt`
+
+## Project Structure
+
+```text
+Synchronous-FIFO-SystemVerilog/
+├── fifo.sv
+├── fifo_tb.sv
+├── fifo.vcd
+├── fifo_schematic.dot
+├── fifo_schematic.svg
+├── synthesis_report.txt
+├── artix7_synthesis_report.txt
+├── README.md
+└── .gitignore
+```
+
+## Running the Project
+
+### 1. Lint the RTL
+
+```bash
+verilator --lint-only --Wall --top-module fifo fifo.sv
+```
+
+### 2. Compile the testbench
+
+```bash
+verilator --binary --timing --trace --assert --Wall --top-module fifo_tb fifo.sv fifo_tb.sv
+```
+
+### 3. Run simulation
+
+```bash
+./obj_dir/Vfifo_tb
+```
+
+### 4. View waveforms
+
+```bash
+gtkwave fifo.vcd
+```
+
+### 5. Run generic synthesis
+
+```bash
+yosys -p "read_verilog -sv fifo.sv; hierarchy -top fifo; synth -top fifo; stat"
+```
+
+## Author
+
+**Madhav Saiprasad**
+
+Electronics and Communication Engineering
+
+[GitHub Profile](https://github.com/Madhav-3006)
